@@ -12,4 +12,4 @@ AtmoPulse enforces strict micro-modular Clean Architecture across both Python (F
 - **Python Linting & Complexity:** `ruff check src tests` (rules `E, F, W, I, B, UP, SIM, C901`, McCabe complexity cap `<= 10`) and `ruff format --check src tests`.
 - **Static Typing:** `mypy src` with strict type-checking enabled across all modules; `// @ts-check` enabled on all `static/js/*.js` modules.
 - **Frontend Hygiene:** `eslint.config.js`, `.prettierrc.json`, and Node-native contract tests (`npm test`) verifying zero `eval`/`innerHTML`/`document.write` sinks.
-- **SAST & Governance:** `bandit -r src -ll -q`, GitHub CodeQL (`codeql.yml`), Dependabot (`dependabot.yml`), and pre-commit hooks (`.pre-commit-config.yaml`).
+- **SAST & Governance:** `bandit -r src -ll -q`, GitHub CodeQL (`codeql.yml`), pre-commit hooks (`.pre-commit-config.yaml`).

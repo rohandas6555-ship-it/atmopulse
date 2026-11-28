@@ -7,6 +7,7 @@ from typing import Any
 from fastapi import APIRouter, HTTPException, Request
 
 from src.domain.models import ActionPlanRequest
+from src.domain.responses import ActionPlanResponse
 from src.middleware.rate_limit import SlidingWindowRateLimiter
 from src.services.ai_advisor import ActionPlanService
 
@@ -18,7 +19,7 @@ def build_action_plan_router(
     """Create router bound to injected service and rate limiter."""
     router = APIRouter(prefix="/api", tags=["action-plan"])
 
-    @router.post("/action-plan")
+    @router.post("/action-plan", response_model=ActionPlanResponse)
     def create_action_plan(req: ActionPlanRequest, request: Request) -> dict[str, Any]:
         client_ip = request.client.host if request.client else "unknown"
         if not limiter.allow(client_ip):
