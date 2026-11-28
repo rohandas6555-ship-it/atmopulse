@@ -7,7 +7,7 @@ from fastapi.responses import JSONResponse
 
 from src.lib.logger import get_logger, log_event
 
-_LOGGER = get_logger("AtmoPulse.errors")
+_LOGGER = get_logger("atmopulse.errors")
 
 
 def register_error_handlers(app: FastAPI) -> None:

@@ -10,4 +10,4 @@ router = APIRouter(prefix="/api", tags=["health"])
 @router.get("/health")
 def health_check() -> dict[str, str]:
     """Return service liveness status."""
-    return {"status": "ok", "service": "AtmoPulse", "version": "3.0.0"}
+    return {"status": "ok", "service": "atmopulse", "version": "3.0.0"}
