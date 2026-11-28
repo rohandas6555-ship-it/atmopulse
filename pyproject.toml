@@ -1,0 +1,38 @@
+[project]
+name = "AtmoPulse"
+version = "3.0.0"
+description = "Bilingual GenAI Urban Air Quality & Micro-Climate Action Assistant"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+filterwarnings = [
+    "ignore::DeprecationWarning:starlette.*",
+]
+
+[tool.coverage.run]
+source = ["src"]
+omit = ["src/services/gemini_client.py"]
+
+[tool.coverage.report]
+fail_under = 99
+show_missing = true
+
+[tool.ruff]
+line-length = 125
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "C90", "S"]
+ignore = ["S101"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 8
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+ignore_missing_imports = true

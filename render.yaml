@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: atmopulse
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn src.app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.10"
+      - key: ATMOPULSE_DB_PATH
+        value: data/atmopulse.db
+      - key: GEMINI_API_KEY
+        sync: false
