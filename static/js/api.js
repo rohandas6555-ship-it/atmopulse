@@ -1,3 +1,4 @@
+// @ts-check
 const REQUEST_TIMEOUT_MS = 12000;
 
 /**

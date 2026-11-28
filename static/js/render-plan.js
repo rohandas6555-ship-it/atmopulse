@@ -1,3 +1,4 @@
+// @ts-check
 import { clearAndAppend, qs, setText } from "./dom.js";
 
 function makeListItem(title, body) {

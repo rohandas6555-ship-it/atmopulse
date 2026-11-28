@@ -1,3 +1,4 @@
+// @ts-check
 import { fetchImpact } from "./api.js";
 import { setText } from "./dom.js";
 

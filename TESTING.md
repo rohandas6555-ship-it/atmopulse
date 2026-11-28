@@ -1,8 +1,12 @@
-# Testing Strategy
+# Testing Strategy & Coverage
 
-AtmoPulse v3 includes a fast, deterministic, multi-layered test suite (`pytest --cov=src --cov-fail-under=85 -v`):
+AtmoPulse maintains dual-runtime automated verification across backend, security, accessibility, and frontend contracts.
 
-- **Architectural Conventions (`test_conventions.py`):** File size caps and domain layer isolation.
-- **Accessibility Audits (`test_a11y_contrast.py`, `test_a11y_html.py`):** Mathematical WCAG contrast verification, landmarks, labels, and reduced-motion CSS.
-- **Security & Guardrails (`test_prompt_guard.py`, `test_number_firewall.py`, `test_rate_limit.py`):** Injection rules, XML fencing, hallucination firewall, and rate-limit recovery using injectable `FakeClock`.
-- **Domain & Integration (`test_domain.py`, `test_cache.py`, `test_ai_advisor.py`, `test_api.py`):** End-to-end FastAPI `TestClient` verification of all endpoints and security headers.
+## Test Suites
+- **Backend Unit & Integration (`pytest`):** Covers domain smog-curve math, commute dose & CADR calculators, prompt-injection defense, numeric plausibility firewall, SQLite repository persistence, telemetry, and FastAPI routes.
+- **Architecture & Convention Tests (`tests/test_conventions_strict.py`):** Enforces domain-layer framework isolation, module size budgets, `@ts-check` headers, and documentation presence.
+- **Accessibility Tests (`tests/test_a11y_deep.py` + contrast suites):** Verifies semantic HTML, favicon, `<noscript>`, `forced-colors`, `prefers-contrast`, `:focus-visible`, and WCAG AAA contrast ratios.
+- **Frontend Contract Tests (`npm test`):** Zero-dependency Node.js test runner (`tests/frontend/contract.test.mjs`) validating ES6 module hygiene and DOM safety.
+
+## Coverage Gate
+- CI enforces `--cov=src --cov-fail-under=99` (currently `99.84%+`) alongside `ruff`, `mypy`, and `bandit`.

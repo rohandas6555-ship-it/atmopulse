@@ -54,3 +54,7 @@ a {
 
 :focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
 @media (prefers-contrast: more) { button, select, input { border-width: 2px; } }
+
+@media (forced-colors: active) {
+  button, select, input, section { border: 1px solid CanvasText; }
+}

@@ -1,3 +1,4 @@
+// @ts-check
 import { fetchActionPlan, fetchAirQuality } from "./api.js";
 import { drawSmogCurve } from "./chart.js";
 import { announce, qs, setText } from "./dom.js";

@@ -1,3 +1,4 @@
+// @ts-check
 export function drawSmogCurve(canvas, points) {
   if (!canvas || !points.length) return;
   const ctx = canvas.getContext("2d");

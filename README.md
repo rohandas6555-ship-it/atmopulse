@@ -14,6 +14,29 @@ AtmoPulse is a micro-modular, bilingual (**English & Hindi**) urban air quality 
 
 ---
 
+---
+
+## Chosen Vertical & Problem Scope
+
+- **Chosen Vertical:** Urban Air Quality & Micro-Climate Personal Action Assistant (Environmental Sustainability & Civic Health).
+- **Target Persona:** Urban commuters, families with children or seniors, and budget-conscious households across Indian metros navigating daily smog spikes.
+
+## Approach, Logic & How the Solution Works
+
+1. **Context Capture:** The user selects their city, urban micro-zone (`arterial_road`, `industrial`, `residential`, `green_buffer`), household vulnerability profile, commute mode, home setup, and an optional free-text note in English or Hindi.
+2. **Deterministic Micro-Climate Modeling (`src/domain/`):** Adjusts baseline city AQI/PM2.5 using micro-zone multipliers, computes a 24-hour thermal inversion smog curve to identify the safest natural ventilation window, ranks commute options by inhaled PM2.5 dose, and calculates room CADR requirements.
+3. **Guarded GenAI Reasoning (`src/services/ai_advisor.py`):** Sanitizes and XML-fences the user note (`src/lib/prompt_guard/`), invokes **Google Gemini 2.5 Flash** with exponential-backoff retries (`src/lib/retry.py`) and bounded TTL LRU caching (`src/lib/cache.py`), validates all numbers through `src/lib/number_firewall.py`, and returns a structured bilingual action plan (risk summary, 3 time-slotted routines, 3 budget-tiered IAQ hacks, and 3 sustainable swaps).
+4. **Resilient Fallback & Zero-PII Audit:** If the API key is absent or upstream fails, a deterministic bilingual offline engine guarantees uninterrupted guidance. Every generated plan logs anonymized metadata to SQLite (`GET /api/history`).
+
+## Assumptions Made
+
+- **Baseline Air Quality & Diurnal Curves:** City baselines and micro-zone multipliers represent typical urban seasonal profiles for deterministic modeling without requiring paid external sensor keys.
+- **Thermal Inversion Model:** Peak particulate trapping is modeled around early morning and late evening hours, with safer dispersion windows typically occurring mid-day.
+- **Room CADR Sizing:** Standard residential ceiling height (~2.7-3.0 m) and target Air Changes per Hour (ACH) are assumed when estimating purifier capacity from room area.
+- **Privacy & Free-Tier Persistence:** No personal identifiers (name, email, GPS coordinates) are collected or stored; SQLite audit history is ephemeral on free-tier container restarts by design.
+
+---
+
 ## Key Capabilities
 
 - **Micro-Zone Smog Intelligence:** Models 24-hour diurnal AQI curves and optimal natural ventilation windows across Indian metros and urban micro-zones (traffic corridors, industrial belts, residential areas, green buffers).

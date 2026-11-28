@@ -1,3 +1,4 @@
+// @ts-check
 const THEMES = ["dark", "light", "high-contrast"];
 
 export function initTheme(buttonSelector) {

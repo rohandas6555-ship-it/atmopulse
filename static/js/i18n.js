@@ -1,3 +1,4 @@
+// @ts-check
 export const STRINGS = {
   en: {
     subtitle: "Urban Air Quality & Micro-Climate Action Assistant",

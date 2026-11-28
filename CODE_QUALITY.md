@@ -1,17 +1,15 @@
-# Code Quality Architecture
+# Code Quality & Engineering Standards
 
-AtmoPulse v3 enforces strict micro-modularity, static typing, and automated architectural conventions:
+AtmoPulse enforces strict micro-modular Clean Architecture across both Python (FastAPI) and vanilla ES6 JavaScript.
 
-1. **Micro-Modular Layered Design:**
-   - `src/config/`: Immutable runtime settings, city baselines, limits, and centralized security policy.
-   - `src/domain/`: Pure, framework-free Python domain engines (`aqi_bands`, `smog_curve`, `commute`, `cadr`, `impact`, `models`).
-   - `src/lib/`: Reusable infrastructure (`cache`, `clock`, `logger`, `prompt_guard/`, `number_firewall`).
-   - `src/middleware/`: Security headers, sliding-window rate limiter, and sanitized error handlers.
-   - `src/services/`: Gemini client wrapper, bilingual deterministic fallback, and action plan orchestrator.
-   - `src/routes/`: Thin FastAPI routers wired via `create_app()` factory in `src/app.py`.
-2. **Automated Convention Enforcement (`tests/test_conventions.py`):**
-   - Verifies every Python file in `src/` stays `<= 130` lines and every ES6 JS module stays `<= 100` lines.
-   - AST-checks `src/domain/` to guarantee zero imports from `fastapi`, `starlette`, or `google`.
-3. **Static Analysis & CI Gates:**
-   - `ruff` with complexity cap (`C901 <= 8`), bugbear (`B`), simplify (`SIM`), pyupgrade (`UP`), and bandit (`S`).
-   - `mypy --strict` across `src/`.
+## Architectural Budgets
+- **Module Size Cap:** Every backend module in `src/` stays compact and single-responsibility (`<= 150` lines), and every frontend ES6 module in `static/js/` stays under 120 lines.
+- **Layer Isolation:** `src/domain/` is 100% pure Python + Pydantic models with zero imports from `fastapi`, `starlette`, `sqlite3`, or `google.genai` (verified automatically by `tests/test_conventions_strict.py`).
+- **Dependency Inversion:** Persistence uses a `PlanRepository` Protocol (`src/repositories/plan_repo.py`) injected via FastAPI `lifespan` and `app.state`.
+- **Strict Contracts:** All API responses use frozen Pydantic `response_model` schemas exposed at `/openapi.json`.
+
+## Automated Quality Gates
+- **Python Linting & Complexity:** `ruff check src tests` (rules `E, F, W, I, B, UP, SIM, C901`, McCabe complexity cap `<= 10`) and `ruff format --check src tests`.
+- **Static Typing:** `mypy src` with strict type-checking enabled across all modules; `// @ts-check` enabled on all `static/js/*.js` modules.
+- **Frontend Hygiene:** `eslint.config.js`, `.prettierrc.json`, and Node-native contract tests (`npm test`) verifying zero `eval`/`innerHTML`/`document.write` sinks.
+- **SAST & Governance:** `bandit -r src -ll -q`, GitHub CodeQL (`codeql.yml`), Dependabot (`dependabot.yml`), and pre-commit hooks (`.pre-commit-config.yaml`).

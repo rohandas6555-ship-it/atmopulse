@@ -1,4 +1,4 @@
-Contact: https://github.com/luckynandap100-glitch/atmopulse/security/advisories
-Expires: 2027-12-31T23:59:59.000Z
+Contact: https://github.com/rohandas6555-ship-it/atmopulse/security/advisories
 Preferred-Languages: en, hi
-Policy: https://github.com/luckynandap100-glitch/atmopulse/blob/main/SECURITY.md
+Policy: https://github.com/rohandas6555-ship-it/atmopulse/blob/main/SECURITY.md
+Expires: 2027-11-28T00:00:00.000Z

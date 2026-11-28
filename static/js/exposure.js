@@ -1,3 +1,4 @@
+// @ts-check
 import { fetchExposure } from "./api.js";
 import { clearAndAppend, qs, setText } from "./dom.js";
 

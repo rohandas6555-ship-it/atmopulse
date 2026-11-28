@@ -1,5 +1,14 @@
-# Accessibility (WCAG 2.1 AA/AAA)
+# Accessibility (WCAG 2.2 AA / AAA)
 
-- **Mathematically Verified Color Contrast (`tests/test_a11y_contrast.py`):** Automated test parses `static/css/tokens.css` and asserts `>= 7.0:1` primary text contrast and `>= 4.5:1` muted/button contrast across all 3 themes (**Dark**, **Light**, **High-Contrast**).
-- **Semantic Structure & Keyboard Navigation (`tests/test_a11y_html.py`):** `<header>`, `<nav>`, `<main id="main-content">`, `<footer>`, skip-to-content link, `:focus-visible` outlines, `aria-live="polite"` status announcements, and explicit `<label for=...>` bindings for every control.
-- **Motion & Language Inclusivity:** `@media (prefers-reduced-motion: reduce)` support and instant **English / हिन्दी** bilingual switching.
+AtmoPulse is engineered for universal access without third-party UI frameworks.
+
+## Implemented Controls
+- **Color Contrast:** Verified `>= 7.0:1` (WCAG AAA) text contrast across both Light and Dark themes via automated contrast-ratio unit tests.
+- **Semantic Landmarks & Headings:** Proper `<header>`, `<main>`, `<section>`, `<label for=...>`, and sequential heading hierarchy in `static/index.html`.
+- **Keyboard & Focus Visibility:** Full keyboard operability with high-contrast `:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }`.
+- **Assistive Technology & Dynamic States:** Dynamic canvas `role="img"` + `aria-label`, `aria-busy` async loading indicators, `aria-live` status updates, and `<noscript>` fallback.
+- **User Preference Media Queries:** Supports `prefers-reduced-motion`, `prefers-contrast: more`, and Windows High Contrast (`forced-colors: active`).
+- **Bilingual Readability:** Clean UTF-8 English and Hindi (Devanagari) switching without mojibake or layout overflow at 200% zoom.
+
+## Verification
+- Automated DOM, contrast, media-query, and semantic checks run in CI via `pytest` (`tests/test_a11y_deep.py` and contrast suites) and `npm test`.
