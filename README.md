@@ -1,4 +1,4 @@
-# AtmoPulse — Bilingual Urban Air Quality & Exposure Intelligence
+# AtmoPulse â€” Bilingual Urban Air Quality & Exposure Intelligence
 
 [![CI Status](https://github.com/rohandas6555-ship-it/atmopulse/actions/workflows/ci.yml/badge.svg)](https://github.com/rohandas6555-ship-it/atmopulse/actions/workflows/ci.yml)
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
@@ -8,7 +8,7 @@
 ![WCAG AAA](https://img.shields.io/badge/Accessibility-WCAG%20AAA-blueviolet)
 
 **Live Demo:** https://atmopulse.onrender.com
-**API Docs (OpenAPI / Swagger):** https://atmopulse.onrender.com/docs
+**OpenAPI 3.1 Schema:** https://atmopulse.onrender.com/openapi.json
 
 AtmoPulse is a micro-modular, bilingual (**English & Hindi**) urban air quality and exposure intelligence platform. Instead of stopping at static AQI numbers, it combines deterministic smog-curve modeling, commute exposure and room CADR calculators, and a guarded **Google Gemini 2.5 Flash** advisor to generate practical, budget-tiered daily action plans.
 
@@ -18,7 +18,7 @@ AtmoPulse is a micro-modular, bilingual (**English & Hindi**) urban air quality 
 
 - **Micro-Zone Smog Intelligence:** Models 24-hour diurnal AQI curves and optimal natural ventilation windows across Indian metros and urban micro-zones (traffic corridors, industrial belts, residential areas, green buffers).
 - **Commute Dose & Room CADR Calculators:** Ranks commute options by estimated inhaled PM2.5 dose and computes required Clean Air Delivery Rate (CADR) by room size.
-- **Guarded Bilingual AI Action Planner:** Uses Google Gemini 2.5 Flash (`google-genai` SDK) to produce structured JSON plans—risk summary, 3 time-slotted routines, 3 budget-tiered IAQ hacks (Zero-Cost, Low-Cost DIY, Home Setup), and 3 sustainable lifestyle swaps—in English and Hindi (Devanagari).
+- **Guarded Bilingual AI Action Planner:** Uses Google Gemini 2.5 Flash (`google-genai` SDK) to produce structured JSON plansâ€”risk summary, 3 time-slotted routines, 3 budget-tiered IAQ hacks (Zero-Cost, Low-Cost DIY, Home Setup), and 3 sustainable lifestyle swapsâ€”in English and Hindi (Devanagari).
 - **Deterministic Offline Resilience:** Bounded TTL LRU caching, exponential-backoff retries (`src/lib/retry.py`), and a deterministic bilingual fallback engine ensure zero downtime even without an external API key or during upstream outages.
 - **Zero-PII Audit Persistence:** Thread-safe `SQLitePlanRepository` stores anonymized plan telemetry via strictly parameterized SQL queries, exposed through `GET /api/history`.
 - **WCAG AAA Accessible Frontend:** Zero runtime npm dependencies, semantic HTML5 landmarks, dynamic canvas `aria-label`, `aria-busy` async states, `:focus-visible` outlines, `prefers-reduced-motion`, `prefers-contrast`, and verified `>= 7.0:1` contrast ratios across themes.
