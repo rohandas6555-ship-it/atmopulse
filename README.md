@@ -4,7 +4,7 @@
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?logo=fastapi&logoColor=white)
 ![Gemini 2.5 Flash](https://img.shields.io/badge/GenAI-Gemini%202.5%20Flash-4285F4?logo=google&logoColor=white)
-![Coverage 99.84%](https://img.shields.io/badge/Coverage-99.84%25-brightgreen)
+![Coverage 100.00%](https://img.shields.io/badge/Coverage-100.00%25-brightgreen)
 ![WCAG AAA](https://img.shields.io/badge/Accessibility-WCAG%20AAA-blueviolet)
 
 **Live Demo:** https://atmopulse.onrender.com
@@ -34,6 +34,41 @@ AtmoPulse is a micro-modular, bilingual (**English & Hindi**) urban air quality 
 - **Thermal Inversion Model:** Peak particulate trapping is modeled around early morning and late evening hours, with safer dispersion windows typically occurring mid-day.
 - **Room CADR Sizing:** Standard residential ceiling height (~2.7-3.0 m) and target Air Changes per Hour (ACH) are assumed when estimating purifier capacity from room area.
 - **Privacy & Free-Tier Persistence:** No personal identifiers (name, email, GPS coordinates) are collected or stored; SQLite audit history is ephemeral on free-tier container restarts by design.
+
+---
+
+## Challenge Alignment
+
+| Ref | Brief Requirement | What AtmoPulse Does | Code | Tests |
+| --- | --- | --- | --- | --- |
+| C1 | GenAI-powered assistant | Google Gemini 2.5 Flash generates structured JSON plans with retry, TTL cache, and deterministic offline fallback | [ai_advisor.py](src/services/ai_advisor.py) | [test_ai_advisor.py](tests/test_ai_advisor.py) |
+| C2 | Families & urban residents | Tailors guidance by household profile, commute mode, home setup, and English/Hindi language | [models.py](src/domain/models.py) | [test_api.py](tests/test_api.py) |
+| C3 | Severe winter smog & urban air pollution | Models adjusted AQI, PM2.5, AQI band classification, and 24-hour thermal inversion curve | [smog_curve.py](src/domain/smog_curve.py) | [test_domain.py](tests/test_domain.py) |
+| C4 | Low-emission daily routines | Identifies safer midday natural ventilation windows and 3 time-slotted daily routines | [fallback_advisor.py](src/services/fallback_advisor.py) | [test_ai_advisor.py](tests/test_ai_advisor.py) |
+| C5 | Indoor air quality hacks | Computes room CADR and DIY box-fan sizing alongside Zero-Cost, Low-Cost DIY, and Home Setup hacks | [cadr.py](src/domain/cadr.py) | [test_domain.py](tests/test_domain.py) |
+| C6 | Sustainable alternatives | Ranks 5 commute modes by inhaled PM2.5 dose and simulates compounding swap reductions | [commute.py](src/domain/commute.py), [impact.py](src/domain/impact.py) | [test_domain.py](tests/test_domain.py) |
+| C7 | Tailored to location & lifestyle | Adjusts city baselines across micro-zones (`arterial_road`, `industrial`, `residential`, `green_buffer`) | [cities.py](src/config/cities.py) | [test_api.py](tests/test_api.py) |
+| C8 | Clear direct impact of choices | Outputs weekly/annual CO2 saved, compounded PM2.5 reduction %, and round-trip inhaled PM2.5 dose | [exposure.py](src/routes/exposure.py) | [test_api.py](tests/test_api.py) |
+
+## Architecture Principles (SOLID)
+
+| Principle | Where It Shows in AtmoPulse |
+| --- | --- |
+| Single Responsibility | Micro-modular `src/` layout (every Python file `<= 130` lines, every ES6 module `<= 105` lines), enforced by [test_conventions.py](tests/test_conventions.py) |
+| Open/Closed | Pure domain calculators (`smog_curve.py`, `cadr.py`, `commute.py`, `impact.py`) and city/swap registries extend without modifying route handlers |
+| Liskov Substitution | `SQLitePlanRepository` implements the `PlanRepository` Protocol seamlessly across `:memory:` and file-backed storage ([test_repository.py](tests/test_repository.py)) |
+| Interface Segregation | Frozen Pydantic `response_model` contracts split across [responses.py](src/domain/responses.py) and [plan_responses.py](src/domain/plan_responses.py) |
+| Dependency Inversion | `src/app.py` acts as the composition root injecting `ActionPlanService`, `TelemetryStore`, and `PlanRepository` via FastAPI `lifespan` and `Depends` |
+
+## WCAG 2.2 Accessibility Matrix
+
+| Success Criterion | How AtmoPulse Meets It | Verification |
+| --- | --- | --- |
+| 1.3.1, 3.3.2 | Semantic `<header>`, `<main>`, `<section>`, explicit `<label for=...>`, and `<noscript>` fallback | [test_a11y_html.py](tests/test_a11y_html.py), [test_a11y_deep.py](tests/test_a11y_deep.py) |
+| 1.4.3, 1.4.6 | Verified `>= 7.0:1` (WCAG AAA) contrast ratios across Light and Dark themes | [test_a11y_contrast.py](tests/test_a11y_contrast.py) |
+| 1.4.11, 2.4.7 | High-contrast `:focus-visible` outlines, `prefers-contrast: more`, and `forced-colors: active` | [test_a11y_deep.py](tests/test_a11y_deep.py) |
+| 2.3.3 | Honours `@media (prefers-reduced-motion: reduce)` | [test_a11y_html.py](tests/test_a11y_html.py) |
+| 4.1.2, 4.1.3 | Dynamic canvas `role="img"` + live `aria-label`, `aria-busy` form state, and `aria-live` status updates | [main.js](static/js/main.js), [contract.test.mjs](tests/frontend/contract.test.mjs) |
 
 ---
 
@@ -155,7 +190,7 @@ mypy src
 # SAST security scan (0 issues)
 bandit -r src -ll -q
 
-# Backend unit, integration, security & WCAG contrast tests (40/40, 99.84% coverage)
+# Backend unit, integration, security & WCAG contrast tests (46/46, 100.00% coverage)
 pytest --cov=src --cov-fail-under=99 -v
 
 # Zero-dependency Node.js ES6 frontend contract & hygiene tests (3/3)
